@@ -1,0 +1,2 @@
+import { NavLink } from 'react-router-dom';
+export default function AdminNav() { return <nav className="admin-nav" aria-label="Admin navigation">{[['/admin', 'Overview'], ['/admin/payments', 'Payments'], ['/admin/tournaments', 'Tournaments'], ['/admin/matches', 'Matches'], ['/admin/payouts', 'Payouts']].map(([to, label]) => <NavLink key={to} to={to} end={to === '/admin'}>{label}</NavLink>)}</nav>; }
