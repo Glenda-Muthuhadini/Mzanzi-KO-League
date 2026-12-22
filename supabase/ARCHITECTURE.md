@@ -1,6 +1,6 @@
-# Proposed backend architecture — not deployed
+# Original design notes
 
-This is a Phase 2 design brief, not an executable schema. No migrations, buckets, functions, or cloud projects have been created. Review this plan and obtain confirmation before provisioning resources or applying migrations. Load the Supabase Postgres best practices skill before authoring SQL.
+The implementation is recorded in migrations/. These notes predate deployment.
 
 ## Proposed records and access boundaries
 

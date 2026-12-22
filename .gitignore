@@ -10,3 +10,5 @@ dist/
 .supabase/
 coverage/
 test-results/
+
+supabase/.temp/

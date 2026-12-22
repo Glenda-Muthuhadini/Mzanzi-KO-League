@@ -1,1 +1,0 @@
-export const MATCH_NOTICE = 'Both opponents will submit independent results. Matching reports can be confirmed; conflicting reports require an administrator review. Reporting is not available in this foundation preview.';

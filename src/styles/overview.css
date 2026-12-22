@@ -1,0 +1,121 @@
+.overview-counts {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.overview-counts a {
+  padding: 16px;
+  gap: 8px;
+}
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.league .overview-panel {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.overview-panel .admin-empty {
+  flex: 1;
+  align-content: center;
+}
+.overview-panel .hub-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.overview-item,
+.overview-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+  font-size: 14px;
+}
+.overview-item:last-child {
+  padding-bottom: 0;
+}
+.overview-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.overview-item .attention {
+  color: #ffbd77;
+}
+.overview-item .table-status.attention {
+  background: #ffbd7714;
+}
+.overview-item .table-status {
+  white-space: normal;
+  flex: none;
+  max-width: 42%;
+  text-align: center;
+}
+.overview-total {
+  color: var(--muted);
+}
+.overview-total strong {
+  color: var(--lime);
+  font-size: 19px;
+}
+.overview-amount {
+  text-align: right;
+  flex: none;
+}
+.champion {
+  padding: 20px 0;
+}
+.champion b {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.winner-rank {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-weight: bold;
+  background: #303843;
+  color: #d8e2ea;
+}
+.champion:first-of-type .winner-rank {
+  color: #1f2329;
+  background: var(--lime);
+}
+.champion:nth-of-type(3) .winner-rank {
+  color: #f8b88c;
+  background: #422e24;
+}
+.overview-activity .ko-row:last-child {
+  margin-bottom: 0;
+  border: 0;
+  padding-bottom: 0;
+}
+@media (max-width: 1150px) {
+  .overview-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1020px) {
+  .overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 500px) {
+  .overview-counts a {
+    padding: 12px;
+  }
+  .overview-grid {
+    gap: 12px;
+  }
+  .overview-item {
+    gap: 8px;
+  }
+}

@@ -1,0 +1,201 @@
+.league {
+  overflow-wrap: anywhere;
+  color-scheme: dark;
+}
+.ko-banner {
+  background: linear-gradient(95deg, #11161c 12%, rgba(17, 22, 28, 0.87) 46%, rgba(17, 22, 28, 0.16)),
+    url('/images/tournaments-hero.webp') center 53% / cover;
+  border: 1px solid #414950;
+  border-radius: 16px;
+  padding: clamp(22px, 4vw, 52px);
+  margin-bottom: 28px;
+  font-size: 14px;
+  color: #ced4dc;
+}
+.ko-banner h1 {
+  color: white;
+  font-weight: 900;
+  margin: 0 0 14px;
+  line-height: 1.04;
+}
+.ko-banner .eyebrow {
+  margin-bottom: 14px;
+}
+.ko-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.ko-grid > *,
+.league form > * {
+  min-width: 0;
+}
+.league .panel {
+  margin-bottom: 15px;
+  padding: clamp(16px, 2vw, 26px);
+}
+.league .panel h2 {
+  font-size: 26px;
+  margin: 12px 0 18px;
+}
+.league .panel h3 {
+  margin: 0;
+}
+.ko-row,
+.ko-buttons,
+.ko-match div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ko-row {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.ko-buttons {
+  justify-content: start;
+}
+.league form {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.league form .ko-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.league label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.league select {
+  display: block;
+  background: #14171b;
+  border: 1px solid #47505c;
+  border-radius: 7px;
+  color: white;
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  font: inherit;
+}
+.league input {
+  min-width: 0;
+  max-width: 100%;
+}
+.league input[type='checkbox'] {
+  width: auto;
+  accent-color: var(--lime);
+}
+.league form button {
+  justify-self: start;
+}
+.league summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--lime);
+  padding-block: 10px;
+}
+.league details {
+  margin-block: 12px;
+}
+.ko-match {
+  border-radius: 10px;
+  background: #13181e;
+  border: 1px solid #39414b;
+  padding: 16px;
+  margin: 12px 0 18px;
+}
+.ko-match div {
+  padding: 7px 0;
+}
+.ko-match div + div {
+  border-top: 1px solid #323a42;
+}
+.ko-match small,
+.ko-row small {
+  color: #b0bac5;
+  display: block;
+  font-size: 12px;
+}
+.ko-match small:first-child {
+  color: var(--lime);
+  font-weight: bold;
+}
+.ko-match .button {
+  margin-top: 15px;
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .league .ko-banner {
+    background-position: 65% center;
+  }
+  .league .admin-nav {
+    gap: 6px;
+  }
+  .league .admin-nav a {
+    padding: 9px;
+  }
+  .league .detail-stats .panel {
+    margin: 0;
+  }
+  .league .ko-grid {
+    gap: 10px;
+  }
+}
+
+.league fieldset {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 0 0 14px;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  min-width: 0;
+}
+.league textarea {
+  background: #14171b;
+  color: white;
+  border: 1px solid #47505c;
+  padding: 12px;
+  border-radius: 7px;
+  display: block;
+  width: 100%;
+  font: inherit;
+  margin-top: 8px;
+  resize: vertical;
+}
+.league fieldset button {
+  justify-self: start;
+}
+.tournament-terms {
+  margin-block: 20px;
+  overflow-wrap: anywhere;
+}
+.tournament-terms h2 {
+  font-size: 24px;
+}
+.tournament-terms ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+.tournament-terms li {
+  margin-top: 8px;
+}
+.tournament-terms li::marker {
+  color: var(--lime);
+}
+.league .terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+.league .terms-check input[type='checkbox'] {
+  flex: 0 0 18px;
+  height: 18px;
+  margin: 1px 0 0;
+}

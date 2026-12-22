@@ -1,0 +1,411 @@
+.hub-shell {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.hub-desktop,
+#hub-menu {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.hub-desktop::-webkit-scrollbar,
+#hub-menu::-webkit-scrollbar {
+  display: none;
+}
+.hub-desktop {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  border-right: 1px solid var(--border);
+  background: #191d22;
+}
+.hub-sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 18px 18px;
+  min-height: 100%;
+  gap: 28px;
+}
+.hub-sidebar .brand {
+  display: flex;
+  gap: 6px;
+}
+.hub-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.hub-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: #c3cad3;
+  border: 1px solid var(--border);
+  background: transparent;
+}
+.hub-toggle:hover {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+.hub-shell.is-collapsed {
+  grid-template-columns: 78px minmax(0, 1fr);
+}
+.is-collapsed .hub-desktop .hub-sidebar {
+  padding-inline: 12px;
+  gap: 18px;
+}
+.is-collapsed .hub-desktop .hub-brand-row,
+.is-collapsed .hub-desktop .hub-account {
+  flex-direction: column;
+  gap: 12px;
+}
+.is-collapsed .hub-desktop :is(.brand-wordmark, nav a span, .hub-account a div) {
+  display: none;
+}
+.is-collapsed .hub-desktop nav a {
+  justify-content: center;
+}
+.is-collapsed .hub-desktop .eyebrow {
+  display: none;
+}
+.is-collapsed .hub-desktop nav a + .eyebrow {
+  display: block;
+  font-size: 0;
+  border-top: 1px solid var(--border);
+  margin: 10px 4px;
+}
+.hub-sidebar .brand-wordmark {
+  font-size: 19px;
+}
+.hub-sidebar .brand-wordmark small {
+  font-size: 10px;
+}
+.hub-sidebar nav {
+  display: grid;
+  gap: 5px;
+}
+.hub-sidebar .eyebrow {
+  margin: 0 12px 8px;
+  color: var(--muted);
+}
+.hub-sidebar nav a + .eyebrow {
+  margin-top: 22px;
+}
+.hub-sidebar nav a,
+.hub-bar button {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c3cad3;
+  padding: 12px;
+  border-radius: 8px;
+}
+.hub-sidebar nav a:hover,
+.hub-account button:hover {
+  color: var(--lime);
+  background: #ffffff08;
+}
+.hub-sidebar nav a.selected {
+  background: var(--lime);
+  color: #171c12;
+}
+.hub-account {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hub-account a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.hub-account a span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  aspect-ratio: 1;
+  flex: none;
+  color: var(--lime);
+  background: #303b28;
+  border-radius: 50%;
+  font-weight: 800;
+}
+.hub-account a div {
+  min-width: 0;
+}
+.hub-account small,
+.hub-account strong {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 13px;
+}
+.hub-account small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.hub-account button,
+.hub-bar button {
+  background: transparent;
+  border: 0;
+  color: #c3cad3;
+  padding: 10px;
+  border-radius: 8px;
+}
+.hub-shell main {
+  width: 100%;
+  max-width: 1320px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(20px, 3.4vw, 52px);
+}
+.hub-shell main > .container.page-section {
+  width: 100%;
+  padding-block: 0;
+  min-height: 0;
+}
+.hub-shell main > .container.narrow {
+  max-width: none;
+}
+.hub-shell .tournaments-page {
+  background: none;
+  container-type: inline-size;
+}
+.hub-shell .tournament-browser {
+  width: 100%;
+  padding-top: 0;
+}
+.hub-shell .competition-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.hub-shell .competition-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hub-shell .tournament-status-filters {
+  gap: 10px;
+}
+.hub-shell .status-filter {
+  padding-inline: 14px;
+}
+@container (max-width: 660px) {
+  .hub-shell .tournament-status-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hub-shell .status-filter {
+    padding-inline: 6px;
+  }
+  .hub-shell .tournament-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .hub-shell .tournament-search {
+    width: 100%;
+  }
+  .hub-shell .tournament-toolbar-actions {
+    justify-content: space-between;
+  }
+}
+.hub-shell .ko-banner {
+  padding: clamp(24px, 3.4vw, 46px);
+  margin-bottom: 22px;
+}
+.hub-shell .ko-banner h1 {
+  font-size: clamp(32px, 4vw, 54px);
+  margin: 0;
+}
+.hub-shell .ko-banner .eyebrow {
+  margin-bottom: 10px;
+}
+.hub-heading,
+.hub-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.hub-heading a {
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: bold;
+}
+.hub-shell .hub-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.hub-prompt {
+  border: 1px solid #445235;
+  border-radius: 12px;
+  background: #20261d;
+  padding: 16px;
+  justify-content: start;
+}
+.hub-prompt strong {
+  flex: 1 1 200px;
+}
+.hub-prompt svg,
+.hub-stats svg:first-child {
+  color: var(--lime);
+}
+.hub-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.hub-stats a {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+}
+.hub-stats a:hover {
+  border-color: var(--lime);
+}
+.hub-stats span {
+  font-size: 13px;
+  color: #c1c8d0;
+}
+.hub-stats strong {
+  grid-row: 2;
+  grid-column: 1/-1;
+  font-size: 32px;
+  line-height: 1.15;
+}
+.hub-stats svg:last-child {
+  color: var(--muted);
+}
+.hub-profile {
+  max-width: 680px;
+}
+.hub-bar {
+  display: none;
+}
+#hub-menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  padding: 0;
+  width: min(300px, 92vw);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  background: #191d22;
+  color: white;
+  border: 0;
+}
+#hub-menu::backdrop {
+  background: #07090bcc;
+}
+#hub-menu .hub-close {
+  position: absolute;
+  right: 12px;
+  top: 24px;
+  width: 38px;
+  height: 38px;
+}
+body:has(#hub-menu[open]) {
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .hub-desktop {
+    display: none;
+  }
+  .hub-shell {
+    display: block;
+  }
+  .hub-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #191d22;
+    padding: 8px 18px 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+}
+@media (max-width: 650px) {
+  .hub-shell main {
+    padding: 18px 14px;
+  }
+  .hub-stats {
+    gap: 7px;
+  }
+  .hub-stats a {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 7px;
+    padding: 12px 9px;
+  }
+  .hub-stats span {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .hub-stats strong {
+    font-size: 26px;
+    margin-top: auto;
+  }
+  .hub-stats svg:last-child {
+    display: none;
+  }
+  .hub-shell .league .detail-stats {
+    grid-template-columns: 1fr;
+  }
+}
+.hub-account img,
+.profile-photo,
+.profile-photo img {
+  border-radius: 50%;
+  flex: none;
+}
+.profile-identity,
+.profile-role {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.profile-role {
+  gap: 7px;
+  color: var(--lime);
+  margin-bottom: 10px;
+}
+.profile-photo {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  background: #303b28;
+  color: var(--lime);
+}
+.profile-photo img {
+  width: 100%;
+}
+.photo-picker {
+  cursor: pointer;
+}
+.photo-picker:focus-within {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+.hub-profile input[readonly] {
+  color: var(--muted);
+}

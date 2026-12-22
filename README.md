@@ -1,153 +1,22 @@
 # Mzanzi KO League
 
-**Enter. Compete. Conquer.** A South African eFootball tournament platform. Phase 1 establishes a local, responsive React foundation; it does not operate real tournaments or accept money.
+React and Vite frontend backed by Supabase Auth, Postgres and private Storage. The app reads league data on sign-in, navigation, focus, writes and every 30 seconds while visible. Empty tournaments and winner lists stay empty until real events are published.
 
-## Product specification
+## Run locally
 
-The complete user-supplied [Project Scope & Functional Requirements](#project-scope-and-functional-requirements) is included below. It describes the intended product, including features beyond the current foundation. Phase 1 in that specification refers to the full operational website MVP; the delivered Phase 1 foundation remains the implementation scope described in the setup documentation.
+Use Node 22.12 or newer. Install with `npm.cmd install`. Copy .env.example to .env.local only if no local configuration exists. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to the project's public client values. Never add a secret or service-role key to Vite. Run `npm.cmd run dev` and open http://localhost:3000.
 
-## Start locally
+## Accounts and operations
 
-Requirements: Node.js 22.12+ and npm. Run these commands from the project root:
+Use /register, /confirm-email, /login, /forgot-password and /reset-password. Administrators land on /admin and can save private details at /admin/profile. Administrators can edit league rules on /admin/rules and manage FAQs and a public WhatsApp number on /admin/support. Create competitions at /admin/tournaments. Specify SAST times and include rules, eligibility and any payment terms. Free entries confirm immediately. Paid entries require instructions, a private receipt and an independent bank check. Registration closes automatically for players at cutoff. Use Close entries before publishing the bracket.
 
-```powershell
-npm.cmd install
-npm.cmd run dev
-```
+The league schema and API are defined by supabase/migrations. Administrator membership is checked in the database. Never provision a role from editable user metadata. The original architecture notes and function stubs are planning documents. The implemented workflow uses Postgres functions. See VERIFICATION.md for test coverage and limits.
 
-Open the Local URL printed by Vite (normally http://localhost:5173). On macOS/Linux, use `npm` instead of `npm.cmd`. The `.cmd` form avoids Windows PowerShell script execution-policy restrictions without changing system policy.
+## Deployment
 
-```powershell
-npm.cmd run build
-npm.cmd run preview
-```
+Build with `npm.cmd run build`, serve dist with an SPA fallback and configure the same public variables on the build host. Set the Supabase Auth site URL to the deployed origin and allow /dashboard and /reset-password on the relevant origins. Configure custom SMTP for public registration. Review mail delivery, privacy and retention, manual payments, and tournament terms before launch.
 
-`build` validates imports and emits the static production bundle into `dist/`. A production host must serve `index.html` as a fallback for client-side routes such as `/tournaments/demo-kickoff`; missing assets must still return 404. No deployment is included.
-
-See [VERIFICATION.md](VERIFICATION.md) for the completed build/browser checks and verification limits.
-
-## Landing page
-
-The homepage follows the supplied design reference: official crest and wordmark, a football/controller hero with South African flag, three compact demo tournament cards, a four-step How It Works section, and a registration banner. Buttons navigate to existing tournament/account pages; How It Works scrolls to its section. The Support navigation opens a small FAQ page at `/support`.
-
-Tournament names and cards remain explicitly labelled demo content, with no registration dates or live payment claims. The hero artwork is generated decorative imagery, separate from the supplied official logo. Its optimised WebP is about 124 KB; the full PNG source is retained in `src/assets/league-hero-source.png`. Landing-specific styles are in `src/styles/landing.css`.
-
-## Tournaments page
-
-The `/tournaments` page now uses the supplied stadium design reference, with a generated banner, illustrated cards, status counts, search, sorting, an availability filter, capacity indicators, and pagination controls. All data remains demo content: registration is not open, dates are unannounced, and confirmed entries are zero. Status buttons and search/filter combinations include useful empty states. Styles are in `src/styles/tournaments.css`; the served banner is `public/images/tournaments-hero.webp` (about 131 KB).
-
-## Cloudflare Pages deployment
-
-This React/Vite application is suitable for Cloudflare Pages. It builds to a static `dist/` directory and has no server runtime requirement in its current Phase 1 state.
-
-For a Git-backed Cloudflare Pages project, use:
-
-- Framework preset: `Vite`
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Node.js version: `22` or `22.12.0` or newer
-
-The root `public/_redirects` file is copied into `dist/` and sends unknown SPA routes to `index.html`. This allows direct visits and refreshes to work on routes such as `/tournaments/demo-kickoff` and `/login`.
-
-If Supabase is configured, add these variables in Cloudflare Pages under **Settings > Environment variables**:
-
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_PUBLISHABLE_KEY`
-
-These values are intentionally public browser configuration; never add a Supabase service-role key or database secret to Cloudflare environment variables.
-
-## Supabase configuration
-
-The application runs without credentials. It shows setup guidance and disables account forms when configuration is absent or invalid. No Supabase project is assumed or created.
-
-When ready, obtain a project URL and **publishable** key from your Supabase project:
-
-```powershell
-Copy-Item .env.example .env.local
-```
-
-Fill `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local`, then restart Vite. Use an `sb_publishable_` key; secret and legacy service-role keys are not accepted. Every `VITE_` value is public browser code. Never put a service-role key, database password, or secret key in frontend variables. Local environment files are ignored; `.env.example` contains no credentials.
-
-Email/password sign-up, login, session restoration, auth subscriptions, and sign-out are wired to the Supabase client when configured. Configure email confirmation, permitted site/redirect URLs, and email delivery before testing real account creation. A confirmation email returns the player to login. Admin UI visibility uses trusted `app_metadata.role === 'admin'` provisioned only from a trusted server; it is a UI hint, not authorization. The planned `user_roles` backend remains authoritative.
-
-Tournament reads deliberately remain **demo data even after credentials are added**. Update `tournamentService.js` only after the schema and access policies are reviewed. No fabricated bank instructions, winners, dates, or real competition claims are included.
-
-## Technology
-
-Runtime: React, React DOM, React Router DOM, Supabase JS, and Lucide React. Tooling: Vite and the Vite React plugin. All installed versions are pinned in `package.json` with a committed `package-lock.json`. JSX and JavaScript only, plain CSS with brand variables, no UI framework.
-
-## Structure
-
-```text
-mzanzi-ko-league/
-├── public/README.md                 # Official logo/favicon placement
-├── src/
-│   ├── assets/README.md
-│   ├── components/
-│   │   ├── layout/                  # Navbar, Footer, PageLayout, AdminNav
-│   │   ├── ui/                      # Button, Modal, StatusBadge, LoadingSpinner,
-│   │   │                            # ConfigurationNotice, FoundationPage
-│   │   └── tournament/              # TournamentCard, Bracket, MatchCard
-│   ├── pages/                       # All public and protected player pages
-│   │   └── admin/                   # Overview, payments, tournaments, matches, payouts
-│   ├── features/
-│   │   ├── auth/                    # AuthForm, ProtectedRoute
-│   │   ├── payments/                # Payment rules and phase notice
-│   │   ├── tournaments/             # Explicit demo fixtures
-│   │   └── matches/                 # Reporting rules and phase notice
-│   ├── contexts/AuthContext.jsx
-│   ├── hooks/                       # useAuth, useTournament
-│   ├── lib/supabase.js
-│   ├── services/                    # Tournament, payment, match boundaries
-│   ├── styles/                      # variables.css, global.css, components.css
-│   ├── App.jsx
-│   └── main.jsx
-├── supabase/
-│   ├── ARCHITECTURE.md               # Tables, RLS, private storage, transactions
-│   ├── migrations/README.md          # No migrations executed
-│   └── functions/
-│       ├── verify-payment/README.md
-│       ├── confirm-match/README.md
-│       └── finalize-tournament/README.md
-├── .env.example
-├── .gitignore
-├── index.html
-├── package.json
-├── package-lock.json
-├── vite.config.js
-└── README.md
-```
-
-The supplied transparent crest is stored at `public/logo.png` and displayed in the navigation. The supplied dark-background badge is stored at `public/favicon.png` and linked as the browser favicon. Original artwork is preserved; see `public/README.md`. Backend function directories contain design contracts, not executable operations, in keeping with Phase 1.
-
-## Routes
-
-| Access | Routes |
-| --- | --- |
-| Public | `/`, `/tournaments`, `/tournaments/:id`, `/login`, `/register`, `/winners`, `/rules` |
-| Player | `/dashboard`, `/payment/:id`, `/matches/:id/report` |
-| Admin | `/admin`, `/admin/payments`, `/admin/tournaments`, `/admin/matches`, `/admin/payouts` |
-
-Unknown routes and unknown tournament IDs show a useful not-found page. Unauthenticated protected-route visits redirect to login and preserve the destination. Signed-in non-admin users see an access-required message for admin routes. Backend authorisation must be enforced separately before data operations are introduced.
-
-## Phase 1 behaviour
-
-- Responsive homepage with league branding, calls to action, demo tournaments, and How It Works.
-- Responsive navigation, tournament name search, detail previews, rules, and an honest empty winners page.
-- Reusable UI, native accessible dialog, semantic page structure, skip link, visible keyboard focus, mobile navigation, reduced-motion support, loading/error/empty states.
-- Auth foundation, session handling, player/admin route guards, and configuration guidance.
-- Protected future-operation pages and service boundaries that explicitly reject inactive payment/match writes.
-- Standard proposed format: R20 entry, 20 confirmed players, R300 first-place prize.
-
-## Next phase
-
-Review `supabase/ARCHITECTURE.md` and approve cloud setup/migrations before any execution. Implement profiles and trusted roles; then published tournaments and entries, private proof storage, atomic manual payment approval, seeded fixtures/byes for 20 players, independent match reports, dispute review, and finally manual payout recording/history. Each increment needs RLS, server-side checks, and cross-user/concurrency tests before activation. The current service boundaries and routes are ready to extend.
-
-## Reference documentation
-
-Supabase setup follows the official [client initialisation](https://supabase.com/docs/reference/javascript/initializing) and [auth subscriptions](https://supabase.com/docs/reference/javascript/auth-onauthstatechange) documentation. Future backend work must also review current Supabase security and database guidance.
-
----
+The original product specification below describes intended requirements, including future work.
 
 ## Project scope and functional requirements
 
